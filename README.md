@@ -11,12 +11,11 @@ ETP schedules Bell-pair delivery under fidelity, deadline and reliability constr
 Use CPython 3.12. The local backend requires only the standard library. From the directory containing `run.py`, run
 
 ```bash
-python run.py --verify
 python run.py --quick --workers 2 --out out/quick
 python -m etp.check out/quick
 ```
 
-The first command checks file hashes and default parameters. The second runs the tests and exercises five policies on a 50-node network with seed 11001. The final command should report `network_trials` equal to 5 and `backend` equal to `local`. It checks request identities, resource accounting and summary statistics.
+The first command runs the tests and exercises five policies on a 50-node network with seed 11001. The final command should report `network_trials` equal to 5 and `backend` equal to `local`. It checks request identities, resource accounting and summary statistics.
 
 ## Detailed Instructions
 

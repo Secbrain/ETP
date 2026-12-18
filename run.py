@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import time
 import unittest
-from etp import campaign, check, scale, validate
+from etp import campaign, check, scale
 from etp.model import ROOT, config
 
 
@@ -65,11 +65,6 @@ def main(server=False):
         default=["all"] if server else ["overall"],
     )
     p.add_argument("--quick", action="store_true", help="Use one seed per selected network point")
-    p.add_argument(
-        "--verify",
-        action="store_true",
-        help="Verify package checksums and default parameters, then exit",
-    )
     p.add_argument("--seeds", type=int)
     p.add_argument("--first-seed", type=int)
     if server:
@@ -94,10 +89,6 @@ def main(server=False):
     p.add_argument("--config", type=Path, help="Local JSON overrides for a sensitivity experiment")
     args = p.parse_args()
     start = time.monotonic()
-    if args.verify:
-        validate.verify()
-        check_options(config(), campaign.SUITES, 1)
-        return
     c = config()
     if args.config:
         try:
