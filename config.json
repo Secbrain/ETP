@@ -1,0 +1,13 @@
+{
+  "link_hz": 2000, "link_p": 0.22, "f_mean": 0.94, "f_sd": 0.015,
+  "swap_p": 0.90, "swap_us": 20, "t2_ms": 100, "slots": 16,
+  "signal_us": 250, "paths": 4, "load": 0.85, "seeds": 30,
+  "base_seed": 11001, "topology_seed": 2703, "radius": 0.235,
+  "warmup_ms": 500, "duration_ms": 2000,
+  "purify_us": 20, "purify_rounds": 2, "calibration_samples": 256,
+  "admission_margin": 0.90, "risk_discount": 0.65, "confidence_floor": 0.005,
+  "slack_us": 12000, "age_boost": 3.0, "hysteresis": 0.03,
+  "feedback": 0.03, "fairness_weight": 0.07, "debt_gain": 0.16,
+  "debt_epoch_us": 5000, "lease_us": 20000, "parallel_limit": 4,
+  "failure_ms": 200, "recovery_bin_ms": 20, "controller_epochs": 100
+}
