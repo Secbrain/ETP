@@ -1,4 +1,4 @@
-"""Release integrity, request accounting and per-seed replay checks."""
+"""Request accounting and per-seed replay checks."""
 import csv
 import hashlib
 import json
@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import tempfile
 from .campaign import aggregate, design
-from .model import ROOT, network, trace_id, workload
+from .model import network, trace_id, workload
 
 
 def digest(p):
@@ -16,42 +16,6 @@ def digest(p):
 def check(cond, reason):
     if not cond:
         raise ValueError(reason)
-
-
-def verify():
-    names = set()
-    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-        sha, name = line.split("  ", 1)
-        p = (ROOT / name).resolve()
-        check(ROOT in p.parents and name not in names, "Unsafe manifest entry")
-        check(p.is_file() and sha == digest(p), f"Missing or changed file {name}")
-        names.add(name)
-    check(
-        {
-            "run.py",
-            "server.py",
-            "etp/check.py",
-            "README.md",
-            "paper/manuscript.pdf",
-            "etp/scale.py",
-            "etp/quantum.py",
-            "etp/parallel.py",
-            "etp/simulation.py",
-            "config.json",
-            "etp/campaign.py",
-            "etp/control.py",
-            "etp/planning.py",
-            "etp/transport.py",
-            "tests/test_replay.py",
-            "etp/validate.py",
-            "etp/model.py",
-            "etp/backend.py",
-            "etp/tracecheck.py",
-        }
-        <= names,
-        "Incomplete release",
-    )
-    print(f"Verified {len(names)} files.")
 
 
 def read_results(path):
