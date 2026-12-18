@@ -69,3 +69,8 @@ python -m etp.check out/server --full
 ```
 
 Use `--backend local` for analytic network trials or `--suite scale` for the controller alone. Check these runs with `python -m etp.check OUTPUT_DIR`. Add `--actions` to verify a parallel controller run against serial scheduling. For a functional check without timing, run `python -m etp.parallel --functional --epochs 100`.
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
+The accompanying paper is excluded from this license.
