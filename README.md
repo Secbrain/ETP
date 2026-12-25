@@ -32,6 +32,21 @@ Use `--suite` to select one or more experiments. Run `python run.py --help` for 
 
 Inspect `runs.csv` for individual trials and `summary.csv` for aggregate metrics. Qualified goodput counts pairs delivered by the deadline at the requested fidelity per second. Success uses all requests as the denominator. Conditional success uses admitted requests. Controller trials write `scale_runs.csv` and `scale_summary.csv`.
 
+The suites correspond to the results in the paper as follows. Table 2 corresponds to `config.json`.
+
+| Suite | Paper |
+| --- | --- |
+| `overall` | Table 3 |
+| `load` | Figure 6(a) |
+| `fidelity` | Figure 6(b), Table 4 |
+| `reliability` | Figure 7 |
+| `ablation` | Table 5 |
+| `fairness` | Figure 8 |
+| `coherence` | Table 6 |
+| `error` | Figure 9 |
+| `failures` | Table 7 |
+| `scale` | Figure 10 |
+
 ### Protocol checks
 
 ```bash
